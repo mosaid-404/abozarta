@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الأصوات المضحكة</title>
+    <style>
+        /* CSS Code - التصميم الفكاهي للهواتف */
+        @import url('https://fonts.googleapis.com/css2?family=Changa:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #2c3e50; /* خلفية داكنة */
+            --primary-color: #8e44ad; /* بنفسجي */
+            --secondary-color: #27ae60; /* أخضر فاقع */
+            --text-color: #ecf0f1;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Changa', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* لمنع التمرير غير المرغوب فيه */
+        }
+
+        .container {
+            width: 95%;
+            max-width: 450px; /* حجم مثالي لشاشات الهواتف */
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 25px;
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 5px var(--shadow-color);
+            margin: 0;
+        }
+
+        .sound-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px; /* مسافة أقل لتناسب الشاشات الصغيرة */
+        }
+
+        .btn {
+            background: linear-gradient(145deg, var(--primary-color), #9b59b6);
+            color: var(--text-color);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 6px 10px var(--shadow-color);
+            aspect-ratio: 1 / 1; /* لجعل الأزرار مربعة تمامًا */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px var(--shadow-color);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+            background: var(--secondary-color);
+        }
+
+        .btn.playing {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            background: var(--secondary-color);
+            border-color: #fff;
+        }
+
+        /* مؤثر الحركة الاهتزازي المضحك */
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>أوركسترا الرياح! 💨</h1>
+        </div>
+        <div class="sound-board">
+            <!-- الأزرار سيتم إنشاؤها هنا بواسطة جافاسكريبت -->
+        </div>
+    </div>
+
+    <!-- ملفات الصوت مخفية -->
+    <audio id="sound1" src="https://dso6.raed.net:447/files/%D8%AC%D9%8A%D8%B5-1_942b0.mp3" preload="auto"></audio>
+    <audio id="sound2" src="https://dso7.raed.net:451/files/%D8%AC%D9%8A%D8%B5-2.mp3" preload="auto"></audio>
+    <audio id="sound3" src="https://dso7.raed.net:451/files/%D8%AC%D9%8A%D8%B5-3.mp3" preload="auto"></audio>
+    <audio id="sound4" src="https://dso2.raed.net:454/files/%D8%AC%D9%8A%D8%B5-4.mp3" preload="auto"></audio>
+    <audio id="sound5" src="https://dso2.raed.net:454/files/%D8%AC%D9%8A%D8%B5-5.mp3" preload="auto"></audio>
+    <audio id="sound6" src="https://dso2.raed.net:454/files/%D8%AC%D9%8A%D8%B5-6.mp3" preload="auto"></audio>
+    <audio id="sound7" src="https://dso7.raed.net:451/files/%D8%AC%D9%8A%D8%B5-7.mp3" preload="auto"></audio>
+    <audio id="sound8" src="https://dso6.raed.net:447/files/%D8%AC%D9%8A%D8%B5-8.mp3" preload="auto"></audio>
+    <audio id="sound9" src="https://dso6.raed.net:447/files/%D8%AC%D9%8A%D8%B5-9.mp3" preload="auto"></audio>
+
+    <script>
+        // JavaScript Code - مع أسماء مضحكة للأزرار
+        document.addEventListener('DOMContentLoaded', () => {
+            const board = document.querySelector('.sound-board');
+            const sounds = document.querySelectorAll('audio');
+
+            // أسماء فكاهية للأزرار
+            const buttonNames = [
+                "القنبلة 💣",
+                "الهمسة 🤫",
+                "المفاجأة 🎉",
+                "الرطب 💧",
+                "الزعيم 👑",
+                "الصاروخ 🚀",
+                "صوت البطة 🦆",
+                "الطويل 🚂",
+                "القصير 🤏"
+            ];
+
+            sounds.forEach((sound, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('btn');
+                btn.innerHTML = buttonNames[index % buttonNames.length]; // استخدام الأسماء الفكاهية
+                
+                btn.addEventListener('click', () => {
+                    stopAllSounds();
+                    sound.currentTime = 0;
+                    sound.play();
+                    btn.classList.add('playing');
+                });
+
+                sound.addEventListener('ended', () => {
+                    btn.classList.remove('playing');
+                });
+                
+                board.appendChild(btn);
+            });
+
+            function stopAllSounds() {
+                sounds.forEach(sound => {
+                    sound.pause();
+                    sound.currentTime = 0;
+                });
+                document.querySelectorAll('.btn.playing').forEach(button => {
+                    button.classList.remove('playing');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
